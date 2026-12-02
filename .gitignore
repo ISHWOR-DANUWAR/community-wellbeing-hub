@@ -1,0 +1,11 @@
+# Files Git should NOT save or upload to GitHub
+
+# macOS system files
+.DS_Store
+
+# Word documents and Office temp files (reports stay on your computer, not on the website)
+*.docx
+~$*
+
+# Editor settings
+.vscode/

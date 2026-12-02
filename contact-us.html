@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 🔎 SEO: unique title (50–60 characters) and description (150–160 characters) for this page -->
+  <title>Contact us: phone, email and opening hours | Wellbeing Hub</title>
+  <meta name="description" content="Contact the Community Wellbeing Hub in Dagenham by phone, email or message. Opening hours, address, step-free access and free interpreters, including BSL.">
+  <!-- 🔎 SEO: Open Graph = the preview card when someone shares this page on WhatsApp, Facebook or LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Community Wellbeing Hub">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Contact the Community Wellbeing Hub">
+  <meta property="og:description" content="Contact the Community Wellbeing Hub in Dagenham by phone, email or message. Opening hours, address, step-free access and free interpreters, including BSL.">
+  <meta name="theme-color" content="#005eb8">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="top-bar">
+    <div class="container">
+      <a class="btn btn-urgent" href="urgent-help.html">Get urgent help</a>
+      <a class="btn btn-exit" href="https://www.google.co.uk" rel="noreferrer">Quick exit<span class="visually-hidden">: leave this site now</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        Wellbeing Hub
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="find-support.html">Find support</a></li>
+          <li><a href="whats-on.html">What's on</a></li>
+          <li><a href="news-and-stories.html">News and stories</a></li>
+          <li><a href="contact-us.html" aria-current="page">Contact us</a></li>
+          <li><a href="new-to-the-uk.html">New to the UK</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Contact us</li>
+      </ol>
+    </nav>
+  </div>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <h1>Contact us</h1>
+        <p class="lead">We're here to help. Call, email, visit us or send a message. We reply within 2 working days.</p>
+      </div>
+
+      <div class="callout callout-urgent">
+        <p><strong>This form is not for emergencies.</strong> If someone is in danger, call <a href="tel:999">999</a>. For urgent medical help, call <a href="tel:111">111</a>. <a href="urgent-help.html">More urgent help</a></p>
+      </div>
+
+      <div class="two-col">
+        <section class="panel" aria-labelledby="form-title">
+              <h2 id="form-title">Send us a message</h2>
+
+              <form action="https://formspree.io/f/YOUR_FORM_ID" method="post">
+
+                <div class="form-group">
+                  <label for="full-name">Your name</label>
+                  <input class="input" type="text" id="full-name" name="name" autocomplete="name" required>
+                </div>
+
+                <fieldset>
+                  <legend>How should we reply?</legend>
+                  <div class="choice">
+                    <input type="radio" id="reply-email" name="reply_by" value="email" required>
+                    <label for="reply-email">Email</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="reply-call" name="reply_by" value="phone call">
+                    <label for="reply-call">Phone call</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="reply-text" name="reply_by" value="text message">
+                    <label for="reply-text">Text message</label>
+                  </div>
+                </fieldset>
+
+                <div class="form-group">
+                  <label for="email">Email address (optional)</label>
+                  <span class="hint" id="email-hint">Only if you want us to reply by email.</span>
+                  <input class="input" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint">
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Phone number (optional)</label>
+                  <span class="hint" id="phone-hint">Only if you want a call or text.</span>
+                  <input class="input input-short" type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint">
+                </div>
+
+                <fieldset aria-describedby="safe-hint">
+                  <legend>Is it safe for us to leave a voicemail or message?</legend>
+                  <span class="hint" id="safe-hint">We will never leave a message unless you say it's safe.</span>
+                  <div class="choice">
+                    <input type="radio" id="safe-yes" name="safe_to_leave_message" value="yes" required>
+                    <label for="safe-yes">Yes, it's safe</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="safe-no" name="safe_to_leave_message" value="no">
+                    <label for="safe-no">No, please don't leave a message</label>
+                  </div>
+                </fieldset>
+
+                <div class="form-group">
+                  <label for="topic">What is your message about?</label>
+                  <select id="topic" name="topic" required>
+                    <option value="">Choose one</option>
+                    <option>Finding a service</option>
+                    <option>Booking an event</option>
+                    <option>Help with a letter or form</option>
+                    <option>Volunteering</option>
+                    <option>Sharing my story</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="message">Your message</label>
+                  <span class="hint" id="message-hint">Don't include bank details or passwords.</span>
+                  <textarea id="message" name="message" aria-describedby="message-hint" required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="language">Do you need an interpreter? (optional)</label>
+                  <span class="hint" id="language-hint">Tell us your language. Interpreters are free.</span>
+                  <input class="input input-short" type="text" id="language" name="interpreter_language" aria-describedby="language-hint">
+                </div>
+
+                <p>We only use your details to reply to you. Read our <a href="privacy.html">privacy notice</a>.</p>
+
+                <button class="btn btn-primary btn-submit" type="submit">Send message</button>
+              </form>
+            </section>
+
+        <aside class="panel" aria-labelledby="details-title">
+          <h2 id="details-title">Call us</h2>
+          <p><a href="tel:+442079460000"><strong>020&nbsp;7946&nbsp;0000</strong></a></p>
+          <p>Monday to Friday, 9am to 5pm. Calls cost the same as a normal local call.</p>
+
+          <h2>Email us</h2>
+          <!-- ✅ CHANGE: your real email address (the same one is in every footer) -->
+          <p><a href="mailto:hello@wellbeinghub.org">hello@wellbeinghub.org</a></p>
+
+          <h2>Visit us</h2>
+          <!-- ✅ CHANGE: add your real postcode. Keep it the SAME as the footer on every page -->
+          <address>
+            Community Wellbeing Hub<br>
+            12 High Road<br>
+            Dagenham
+          </address>
+
+          <h2>Opening hours</h2>
+          <dl class="hours">
+            <dt>Mon to Fri</dt><dd>9am to 5pm</dd>
+            <dt>Saturday</dt><dd>10am to 2pm (from January)</dd>
+            <dt>Sunday</dt><dd>Closed</dd>
+          </dl>
+
+          <h2>At the Hub</h2>
+          <ul class="plain-list">
+            <li>Step-free entrance and lift</li>
+            <li>Accessible toilet</li>
+            <li>Hearing loop at reception</li>
+            <li>Free interpreters, including British Sign Language (BSL). Ask when you book</li>
+            <li>Quiet room if you need a private space</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="sitemap.html">Full sitemap</a></li>
+        </ul>
+      </nav>
+      <!-- 🔎 SEO: the same Name, Address and Phone (NAP) on every page helps local "near me" searches -->
+      <address>
+        <p>Community Wellbeing Hub, 12 High Road, Dagenham</p>
+        <p>
+          Phone: <a href="tel:+442079460000">020&nbsp;7946&nbsp;0000</a><br>
+          Email: <a href="mailto:hello@wellbeinghub.org">hello@wellbeinghub.org</a>
+        </p>
+      </address>
+      <p>
+        <a href="https://www.nhs.uk/mental-health/" target="_blank" rel="noopener">
+          NHS mental health support (opens in new tab)
+        </a>
+      </p>
+      <p>&copy; 2026 Community Wellbeing Hub</p>
+    </div>
+  </footer>
+</body>
+</html>
