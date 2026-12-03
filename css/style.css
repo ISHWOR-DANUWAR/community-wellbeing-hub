@@ -1496,6 +1496,29 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
 .sitemap-group li { margin-bottom: var(--space-2); }
 
 
+/* ---------- Prototype banner (every page) ----------
+   🎓 HCI / ethics: honest about what this site is (Nielsen #1, Week 5
+   "transparency"), so nobody mistakes it for a real service. */
+.phase-banner {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  background-color: var(--color-warning-bg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.phase-banner p {
+  margin: 0;
+  padding-block: var(--space-2);
+}
+.phase-tag {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: 0 var(--space-2);
+  color: var(--color-surface);
+  background-color: var(--color-warning-text);
+  border-radius: var(--radius-sm);
+}
+
+
 /* ==========================================================================
    JAVASCRIPT PARTS (used by js/script.js)
    Each page adds class="js" to <html> before anything is drawn, so these
