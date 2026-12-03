@@ -1496,10 +1496,165 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
 .sitemap-group li { margin-bottom: var(--space-2); }
 
 
+/* ==========================================================================
+   JAVASCRIPT PARTS (used by js/script.js)
+   Each page adds class="js" to <html> before anything is drawn, so these
+   parts only appear when JavaScript works – nobody sees a button that does
+   nothing, and the page doesn't jump when the script starts.
+   ========================================================================== */
+[hidden] { display: none !important; }
+.js-only { display: none; }
+.js .js-only { display: block; }
+
+/* ---------- Menu button (phones and tablets) ----------
+   🎓 HCI: wireframe note 2 – the word "Menu" beside the icon (concept A's
+   icon-only menu was missed in testing). */
+.menu-toggle { display: none; }
+.js .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-family: inherit;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  font-weight: var(--font-bold);
+  color: var(--color-surface);
+  background-color: transparent;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.js .menu-toggle[aria-expanded="true"] { background-color: var(--color-primary-dark); }
+/* The ☰ icon: one line plus two shadows */
+.menu-icon {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background-color: currentColor;
+  box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
+}
+.js .main-nav:not(.is-open) { display: none; }
+
+/* ---------- Search boxes (Find support, A to Z) ---------- */
+.filter-search {
+  max-width: 36rem;
+  margin: 0 0 var(--space-5);
+}
+.filter-search label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  font-weight: var(--font-bold);
+}
+.filter-status {
+  margin: var(--space-3) 0 0;
+  font-weight: var(--font-bold);
+}
+.filter-status:empty { display: none; }
+
+/* ---------- What's on: filter panel ---------- */
+.filters {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-5) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+}
+.filters h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+}
+.filters fieldset { margin-bottom: var(--space-4); }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+/* The real radio button is hidden visually but still works with a keyboard
+   and screen reader; the label is styled as a "chip". */
+.chip-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-weight: var(--font-bold);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip:hover { background-color: var(--color-info-bg); }
+/* Selected chip: blue AND a tick – never colour alone (WCAG 1.4.1) */
+.chip-input:checked + .chip {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.chip-input:checked + .chip::before { content: "✓\00a0"; }
+.chip-input:focus-visible + .chip {
+  color: var(--color-text);
+  background-color: var(--color-focus);
+  border-color: var(--color-text);
+  box-shadow: inset 0 -4px 0 var(--color-text);
+}
+.filters-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-light);
+}
+.filters-footer .filter-status { margin: 0; }
+
+/* ---------- Booking and contact: messages ---------- */
+.chosen-note {
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--font-bold);
+  background-color: var(--color-info-bg);
+  border-left: 6px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+.error-summary ul { margin-bottom: 0; }
+.form-group-error .choice-card { border-color: var(--color-urgent); }
+.input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] { border: 3px solid var(--color-urgent); }
+.btn:disabled,
+button:disabled {
+  cursor: progress;
+  color: var(--color-surface);
+  background-color: var(--color-text-secondary);
+}
+.confirmation { max-width: 44rem; }
+.reference {
+  margin: 0;
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.05em;
+}
+
+
 /* ---------- Keyboard focus on components ----------
    ⛔ DON'T move: it must come after the component colours above, so the
    yellow focus style always wins (WCAG 2.4.7 focus visible). */
 .btn.btn:focus-visible,
+.js .menu-toggle:focus-visible,
 .search button:focus-visible,
 .main-nav a[href]:focus-visible,
 .az-letters a[href]:focus-visible {
@@ -1599,6 +1754,9 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
   /* Header: logo on the left, menu on the right, one line */
   .site-header .container { flex-wrap: nowrap; }
   .main-nav { width: auto; }
+  /* Desktop: the whole menu is always shown, so no Menu button */
+  .js .menu-toggle { display: none; }
+  .js .main-nav:not(.is-open) { display: block; }
   .main-nav ul { flex-wrap: nowrap; }
 
   .grid-3,

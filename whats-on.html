@@ -15,7 +15,10 @@
   <meta name="theme-color" content="#1D5F84">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Tells the CSS that JavaScript works, so JavaScript-only parts can show without the page jumping -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
   <!-- 🔎 SEO: structured data (JSON-LD). One line per event, so Google can show the date,
        place and "Free" in search results. Test it at https://search.google.com/test/rich-results -->
   <script type="application/ld+json">
@@ -54,7 +57,10 @@
         <img src="images/logo.svg" alt="" width="44" height="44">
         Wellbeing Hub
       </a>
-      <nav class="main-nav" aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+        Menu<span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" id="main-menu" aria-label="Main">
         <ul>
           <li><a href="find-support.html">Find support</a></li>
           <li><a href="whats-on.html" aria-current="page">What's on</a></li>
@@ -87,11 +93,54 @@
         <p>Book online, call <a href="tel:+442079460000">020&nbsp;7946&nbsp;0000</a>, email <a href="mailto:hello@wellbeinghub.org">hello@wellbeinghub.org</a> or ask at reception.</p>
       </div>
 
+      <!-- 🎓 HCI: wireframe note 14 – filter chips. Only shown when JavaScript works (js-only). -->
+      <form class="filters js-only" id="event-filters" aria-labelledby="filters-title">
+        <h2 id="filters-title">Filter events</h2>
+        <fieldset>
+          <legend>Type of event</legend>
+          <div class="chips">
+            <input class="chip-input" type="radio" name="type" id="type-all" value="all" checked>
+            <label class="chip" for="type-all">All</label>
+            <input class="chip-input" type="radio" name="type" id="type-classes" value="classes">
+            <label class="chip" for="type-classes">Classes</label>
+            <input class="chip-input" type="radio" name="type" id="type-groups" value="groups">
+            <label class="chip" for="type-groups">Groups</label>
+            <input class="chip-input" type="radio" name="type" id="type-family" value="family">
+            <label class="chip" for="type-family">Family</label>
+            <input class="chip-input" type="radio" name="type" id="type-advice" value="advice">
+            <label class="chip" for="type-advice">Help and advice</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>When</legend>
+          <div class="chips">
+            <input class="chip-input" type="radio" name="week" id="week-all" value="all" checked>
+            <label class="chip" for="week-all">All dates</label>
+            <input class="chip-input" type="radio" name="week" id="week-first" value="week-1">
+            <label class="chip" for="week-first">11 to 17 December</label>
+            <input class="chip-input" type="radio" name="week" id="week-second" value="week-2">
+            <label class="chip" for="week-second">18 to 24 December</label>
+          </div>
+        </fieldset>
+        <div class="choice">
+          <input type="checkbox" id="filter-creche" name="creche" value="yes">
+          <label for="filter-creche">Only show events with a free crèche</label>
+        </div>
+        <div class="filters-footer">
+          <p class="filter-status" id="event-filter-status" role="status"></p>
+          <button class="btn btn-secondary btn-auto" type="reset">Clear filters</button>
+        </div>
+      </form>
+
+      <div class="callout js-only" id="event-filter-empty" hidden>
+        <p><strong>No events match your filters.</strong> Try fewer filters, or <a href="contact-us.html">contact us</a> to ask about other activities.</p>
+      </div>
+
       <section aria-labelledby="week-1">
         <h2 id="week-1">Friday 11 to Thursday 17 December</h2>
         <ul class="grid-3">
           <li>
-            <article class="card">
+            <article class="card" data-type="advice">
               <div class="card-image">
                 <img src="images/events/gp-registration-help.jpg" alt="A volunteer sitting at a table, helping a woman fill in a form" width="1200" height="800" loading="lazy" decoding="async">
               </div>
@@ -113,7 +162,7 @@
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="groups">
               <div class="card-image">
                 <img src="images/events/walking-group.jpg" alt="Members of the walking group walking together along a path in a park" width="1200" height="800" loading="lazy" decoding="async">
               </div>
@@ -130,13 +179,13 @@
                   <li class="tag-pill">Easy pace</li>
                 </ul>
                 <p class="places-left">8 places left</p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for the walking group on Saturday 12 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-walk-12">Book a place<span class="visually-hidden"> for the walking group on Saturday 12 December</span></a>
               </div>
             </article>
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="family">
               <div class="card-image">
                 <img src="images/events/toddler-play.jpg" alt="A toddler building a tower of colourful toy blocks on a rug" width="1200" height="800" loading="lazy" decoding="async">
               </div>
@@ -152,13 +201,13 @@
                   <li class="tag-pill">Families</li>
                 </ul>
                 <p class="places-left">5 places left</p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for toddler play on Monday 14 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-toddler-14">Book a place<span class="visually-hidden"> for toddler play on Monday 14 December</span></a>
               </div>
             </article>
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="classes">
               <div class="card-image">
                 <img src="images/events/esol-class.jpg" alt="A teacher at the front of an adult English class while a learner raises her hand" width="1200" height="675" loading="lazy" decoding="async">
               </div>
@@ -175,13 +224,13 @@
                   <li class="tag-pill">Free crèche</li>
                 </ul>
                 <p class="places-left">3 places left</p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for ESOL + crèche on Tuesday 15 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-esol-15">Book a place<span class="visually-hidden"> for ESOL + crèche on Tuesday 15 December</span></a>
               </div>
             </article>
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="classes">
               <div class="card-image">
                 <img src="images/events/chair-exercise.jpg" alt="Older adults doing gentle exercises while seated" width="1200" height="800" loading="lazy" decoding="async">
               </div>
@@ -198,13 +247,13 @@
                   <li class="tag-pill">Gentle</li>
                 </ul>
                 <p class="places-full">Fully booked</p>
-                <a class="btn btn-secondary" href="book.html">Join the waiting list<span class="visually-hidden"> for chair-based exercise on Wednesday 16 December</span></a>
+                <a class="btn btn-secondary" href="book.html?event=event-chair-16">Join the waiting list<span class="visually-hidden"> for chair-based exercise on Wednesday 16 December</span></a>
               </div>
             </article>
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="groups">
               <div class="card-image">
                 <img src="images/events/wellbeing-cafe.jpg" alt="People chatting over cups of tea at the wellbeing café" width="1200" height="675" loading="lazy" decoding="async">
               </div>
@@ -231,7 +280,7 @@
         <h2 id="week-2">Friday 18 to Thursday 24 December</h2>
         <ul class="grid-3">
           <li>
-            <article class="card">
+            <article class="card" data-type="advice">
               <div class="card-image">
                 <img src="images/events/gp-registration-help.jpg" alt="A volunteer sitting at a table, helping a woman fill in a form" width="1200" height="800" loading="lazy" decoding="async">
               </div>
@@ -253,7 +302,7 @@
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="groups">
               <div class="card-image">
                 <img src="images/events/walking-group.jpg" alt="Members of the walking group walking together along a path in a park" width="1200" height="800" loading="lazy" decoding="async">
               </div>
@@ -270,13 +319,13 @@
                   <li class="tag-pill">Easy pace</li>
                 </ul>
                 <p class="places-left">12 places left</p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for the walking group on Saturday 19 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-walk-19">Book a place<span class="visually-hidden"> for the walking group on Saturday 19 December</span></a>
               </div>
             </article>
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="family">
               <div class="card-image">
                 <img src="images/events/toddler-play.jpg" alt="A toddler building a tower of colourful toy blocks on a rug" width="1200" height="800" loading="lazy" decoding="async">
               </div>
@@ -292,13 +341,13 @@
                   <li class="tag-pill">Families</li>
                 </ul>
                 <p class="places-left">7 places left</p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for toddler play on Monday 21 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-toddler-21">Book a place<span class="visually-hidden"> for toddler play on Monday 21 December</span></a>
               </div>
             </article>
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="classes">
               <div class="card-image">
                 <img src="images/events/esol-class.jpg" alt="A teacher at the front of an adult English class while a learner raises her hand" width="1200" height="675" loading="lazy" decoding="async">
               </div>
@@ -315,13 +364,13 @@
                   <li class="tag-pill">Free crèche</li>
                 </ul>
                 <p class="places-left">6 places left</p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for ESOL + crèche on Tuesday 22 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-esol-22">Book a place<span class="visually-hidden"> for ESOL + crèche on Tuesday 22 December</span></a>
               </div>
             </article>
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="classes">
               <div class="card-image">
                 <img src="images/events/chair-exercise.jpg" alt="Older adults doing gentle exercises while seated" width="1200" height="800" loading="lazy" decoding="async">
               </div>
@@ -338,13 +387,13 @@
                   <li class="tag-pill">Gentle</li>
                 </ul>
                 <p class="places-left">4 places left</p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for chair-based exercise on Wednesday 23 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-chair-23">Book a place<span class="visually-hidden"> for chair-based exercise on Wednesday 23 December</span></a>
               </div>
             </article>
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" data-type="groups">
               <div class="card-image">
                 <img src="images/events/wellbeing-cafe.jpg" alt="People chatting over cups of tea at the wellbeing café" width="1200" height="675" loading="lazy" decoding="async">
               </div>

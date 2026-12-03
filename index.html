@@ -15,7 +15,10 @@
   <meta name="theme-color" content="#1D5F84">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Tells the CSS that JavaScript works, so JavaScript-only parts can show without the page jumping -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
   <!-- 🔎 SEO: structured data (JSON-LD). Tells Google this is a local service, with its address, phone and opening hours.
        Test it at https://search.google.com/test/rich-results ("Code" tab, paste this page). -->
   <script type="application/ld+json">
@@ -76,7 +79,10 @@
         <img src="images/logo.svg" alt="" width="44" height="44">
         Wellbeing Hub
       </a>
-      <nav class="main-nav" aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+        Menu<span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" id="main-menu" aria-label="Main">
         <ul>
           <li><a href="find-support.html">Find support</a></li>
           <li><a href="whats-on.html">What's on</a></li>
@@ -164,7 +170,7 @@
               <div class="card-body">
                 <h3>Walking group</h3>
                 <p><time datetime="2026-12-12T10:30">Sat 12 Dec, 10:30am</time> · <span class="places-left">8 places left</span></p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for the walking group on Saturday 12 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-walk-12">Book a place<span class="visually-hidden"> for the walking group on Saturday 12 December</span></a>
               </div>
             </article>
           </li>
@@ -176,7 +182,7 @@
               <div class="card-body">
                 <h3>Toddler play</h3>
                 <p><time datetime="2026-12-14T09:30">Mon 14 Dec, 9:30am</time> · <span class="places-left">5 places left</span></p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for toddler play on Monday 14 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-toddler-14">Book a place<span class="visually-hidden"> for toddler play on Monday 14 December</span></a>
               </div>
             </article>
           </li>
@@ -188,7 +194,7 @@
               <div class="card-body">
                 <h3>ESOL + crèche</h3>
                 <p><time datetime="2026-12-15T10:00">Tue 15 Dec, 10am</time> · <span class="places-left">3 places left</span></p>
-                <a class="btn btn-primary" href="book.html">Book a place<span class="visually-hidden"> for ESOL + crèche on Tuesday 15 December</span></a>
+                <a class="btn btn-primary" href="book.html?event=event-esol-15">Book a place<span class="visually-hidden"> for ESOL + crèche on Tuesday 15 December</span></a>
               </div>
             </article>
           </li>
