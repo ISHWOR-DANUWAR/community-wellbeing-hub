@@ -15,7 +15,10 @@
   <meta name="theme-color" content="#1D5F84">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Tells the CSS that JavaScript works, so JavaScript-only parts can show without the page jumping -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -33,7 +36,10 @@
         <img src="images/logo.svg" alt="" width="44" height="44">
         Wellbeing Hub
       </a>
-      <nav class="main-nav" aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+        Menu<span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" id="main-menu" aria-label="Main">
         <ul>
           <li><a href="find-support.html">Find support</a></li>
           <li><a href="whats-on.html">What's on</a></li>
@@ -99,7 +105,7 @@
 
       <section class="callout" aria-labelledby="leave-title">
         <h2 id="leave-title">Leaving this website quickly</h2>
-        <p>Press <strong>Quick exit</strong> at the top of the page to go to Google straight away.</p>
+        <p>Press <strong>Quick exit</strong> at the top of the page to go to Google straight away. On a computer, you can also press the <kbd>Shift</kbd> key 3 times.</p>
         <p>To stop this website being saved in your history, use <strong>private browsing</strong> (sometimes called "incognito").</p>
       </section>
 
