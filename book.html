@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 🔎 SEO: unique title (50–60 characters) and description (150–160 characters) for this page -->
   <title>Book a free place at an event | Wellbeing Hub Dagenham</title>
   <meta name="description" content="Book a free place at a Community Wellbeing Hub event in Dagenham in 4 short steps: walking group, toddler play, ESOL with a crèche or chair-based exercise.">
-  <!-- 🔎 SEO: Open Graph = the preview card when someone shares this page on WhatsApp, Facebook or LinkedIn -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Community Wellbeing Hub">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Book a free place at a Wellbeing Hub event">
   <meta property="og:description" content="Book a free place at a Community Wellbeing Hub event in Dagenham in 4 short steps: walking group, toddler play, ESOL with a crèche or chair-based exercise.">
-  <!-- 🔎 SEO: the one official address of this page, so Google never treats copies as different pages -->
   <link rel="canonical" href="https://ishwor-danuwar.github.io/community-wellbeing-hub/book.html">
-  <!-- Sharing preview: the link, picture and card shown on WhatsApp, Facebook, LinkedIn and X -->
   <meta property="og:url" content="https://ishwor-danuwar.github.io/community-wellbeing-hub/book.html">
   <meta property="og:image" content="https://ishwor-danuwar.github.io/community-wellbeing-hub/images/social-share.jpg">
   <meta property="og:image:alt" content="Two women laughing together at a community craft table">
@@ -22,7 +18,7 @@
   <meta name="theme-color" content="#1D5F84">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <!-- Tells the CSS that JavaScript works, so JavaScript-only parts can show without the page jumping -->
+  <!-- Adds a "js" class before the page is drawn, so JavaScript-only parts don't make it jump -->
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -30,8 +26,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- ⚠️ Prototype notice: this site is public and Google can find it, so real people must know it isn't a real service.
-       🎓 Ethics (Week 5): transparency, consent and accountability. Remove only if the Hub becomes real. -->
+  <!-- Prototype notice: remove if the Hub becomes a real service -->
   <div class="phase-banner">
     <div class="container">
       <p><strong class="phase-tag">Prototype</strong> This is a university project, not a real service. Please don't send real personal details. In an emergency, call <a href="tel:999">999</a>.</p>
@@ -87,8 +82,6 @@
         <p>Prefer to book by phone? Call <a href="tel:+442079460000">020&nbsp;7946&nbsp;0000</a> and we'll book for you.</p>
       </div>
 
-      <!-- 🐞 FIXED: the <form> used to close straight away (<form ...></form>), so every step sat OUTSIDE it.
-           Nothing was sent, and the step-by-step CSS (.wizard) could not find the steps. -->
       <form class="wizard panel" action="https://formspree.io/f/mbgyrldo" method="post">
         <div class="check-banner callout" id="check">
            <p class="step-count">Step 4 of 4</p>
@@ -154,7 +147,6 @@
            </div>
          </section>
 
-         <!-- ================= STEP 2: WHO IS COMING ================= -->
          <section class="wizard-step" id="step-2" aria-labelledby="step-2-title">
            <ol class="progress" aria-label="Booking progress">
              <li class="done">Event<span class="visually-hidden"> (done)</span></li>
@@ -165,7 +157,6 @@
            <p class="step-count">Step 2 of 4</p>
            <h2 id="step-2-title">Who is coming?</h2>
 
-           <!-- 🎓 HCI: supports carers and family members who book for someone else -->
            <fieldset>
              <legend>Who are you booking for?</legend>
              <div class="choice">
@@ -266,13 +257,12 @@
            </div>
 
            <div class="step-nav">
-             <!-- ⛔ DON'T change href="#check" – it opens the "Check your answers" step -->
+             <!-- #check shows every step at once so people can check their answers -->
              <a class="btn btn-primary btn-auto" href="#check">Continue</a>
              <a href="#step-2">Back</a>
            </div>
          </section>
 
-         <!-- ================= STEP 4: SEND (only visible on the "Check" step) ================= -->
          <section class="wizard-final" aria-labelledby="send-title">
            <h2 id="send-title">Send your booking</h2>
            <div class="choice">
@@ -298,7 +288,6 @@
           <li><a href="sitemap.html">Full sitemap</a></li>
         </ul>
       </nav>
-      <!-- 🔎 SEO: the same Name, Address and Phone (NAP) on every page helps local "near me" searches -->
       <address>
         <p>Community Wellbeing Hub, 12 High Road, Dagenham</p>
         <p>
