@@ -314,7 +314,7 @@
         var item = card.closest('li');
         var okType = type === 'all' || card.getAttribute('data-type') === type;
         var okWeek = week === 'all' || (section && section.getAttribute('aria-labelledby') === week);
-        var okCreche = !creche || normalise(card.textContent).indexOf('creche') !== -1;
+        var okCreche = !creche || normalise(card.textContent).indexOf('childcare') !== -1;
         var show = okType && okWeek && okCreche;
         item.hidden = !show;
         if (show) { shown += 1; }
@@ -606,14 +606,14 @@
     panel.appendChild(make('p', 'reference', reference));
     box.appendChild(panel);
 
-    if (prototypeMode) {
-      box.appendChild(make('p', 'warning-panel',
-        'Prototype: this booking was not really sent, because the form service is not set up yet.'));
-    }
+    // Testers expected a confirmation email that a prototype can't send, so say so plainly.
+    box.appendChild(make('p', 'warning-panel', prototypeMode
+      ? 'Prototype: this booking was not really sent, because the form service is not set up yet.'
+      : 'This is a student prototype. Your booking reached our test inbox, but we will not send you an email or text message.'));
 
     box.appendChild(make('h2', '', 'What happens next'));
     box.appendChild(make('p', '', 'You asked to book: ' + eventName + '.'));
-    box.appendChild(make('p', '', 'We will confirm your place within 1 working day ' + howWeContact + '. Keep your reference number in case you need to contact us.'));
+    box.appendChild(make('p', '', 'In the real service, we would confirm your place within 1 working day ' + howWeContact + '. Keep your reference number in case you need to contact us.'));
     box.appendChild(make('p', '', 'If you cannot come, please tell us so someone else can have your place.'));
     var links = make('p');
     var more = make('a', '', 'See more events');
@@ -631,6 +631,25 @@
       window.history.replaceState(null, '', window.location.pathname);
     }
     focusOn(panel);
+  }
+
+  // ---------- Booking: show only the contact field that's needed ----------
+  // A tester left the email empty because it looked optional, then got an error.
+  // Now only the field that matches their choice appears. Without JS both stay.
+  function initContactReveal() {
+    var emailGroup = $('#email-group');
+    var phoneGroup = $('#phone-group');
+    if (!emailGroup || !phoneGroup) { return; }
+    var form = emailGroup.closest('form');
+    function update() {
+      var by = valueOf(form, 'contact_by');
+      emailGroup.hidden = by !== 'email';
+      phoneGroup.hidden = by !== 'text message' && by !== 'phone call';
+    }
+    $$('input[name="contact_by"]', form).forEach(function (radio) {
+      radio.addEventListener('change', update);
+    });
+    update();
   }
 
   // ---------- Contact form ----------
@@ -652,12 +671,11 @@
         var box = make('div', 'confirmation');
         var panel = make('div', 'success-panel');
         panel.appendChild(make('h2', '', 'Message sent'));
-        panel.appendChild(make('p', '', 'Thank you. We will reply within 2 working days ' + how + '.'));
+        panel.appendChild(make('p', '', 'Thank you. In the real service, we would reply within 2 working days ' + how + '.'));
         box.appendChild(panel);
-        if (result.prototype) {
-          box.appendChild(make('p', 'warning-panel',
-            'Prototype: this message was not really sent, because the form service is not set up yet.'));
-        }
+        box.appendChild(make('p', 'warning-panel', result.prototype
+          ? 'Prototype: this message was not really sent, because the form service is not set up yet.'
+          : 'This is a student prototype. Your message reached our test inbox, but we will not reply to you.'));
         form.replaceWith(box);
         focusOn(panel);
       }).catch(function () {
@@ -675,5 +693,6 @@
   initAtoZSearch();
   initEventFilters();
   initBooking();
+  initContactReveal();
   initContactForm();
 })();
