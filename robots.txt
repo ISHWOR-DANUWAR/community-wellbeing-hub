@@ -2,7 +2,4 @@
 # "Allow: /" = every page may be crawled.
 User-agent: *
 Allow: /
-
-# ✅ CHANGE after you put the site online: delete the # below and
-# replace YOUR-SITE-ADDRESS with your real web address.
 Sitemap: https://ishwor-danuwar.github.io/community-wellbeing-hub/sitemap.xml

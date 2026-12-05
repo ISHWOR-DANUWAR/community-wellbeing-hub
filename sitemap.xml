@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- sitemap.xml – a list of every page for search engines (sitemap.html is the one for people).
-     ✅ CHANGE after you put the site online: use Find and Replace (Cmd+Shift+H in VS Code)
-     to change YOUR-SITE-ADDRESS to your real web address, then submit this file in
-     Google Search Console. -->
+   -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ishwor-danuwar.github.io/community-wellbeing-hub/</loc>
