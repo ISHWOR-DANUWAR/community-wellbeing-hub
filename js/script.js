@@ -1,44 +1,14 @@
-/* ==========================================================================
-   COMMUNITY WELLBEING HUB – JAVASCRIPT  (js/script.js)
-   One file for all 19 pages. Every page loads it in <head> with:
-       <script src="js/script.js" defer></script>
-   "defer" = download it in the background and run it after the HTML is read,
-   so it never slows down the first view of the page.
-
-   PROGRESSIVE ENHANCEMENT – the most important rule in this file
-   Every page already works with NO JavaScript (links, forms, the booking
-   steps). This script only makes things easier. If it fails to load (old
-   phone, slow data, blocked script), nothing breaks.
-   🎓 HCI: robust for every user (WCAG 4.1, GOV.UK Service Manual).
-
-   WHAT IS IN THIS FILE (each part only runs on pages that need it)
-     1. Small helpers
-     2. Menu button on phones and tablets            (all pages)
-     3. Quick exit + "press Shift 3 times"           (all pages)
-     4. Find support: open the right category,
-        one category open at a time, search services (find-support.html)
-     5. A to Z search box                             (search.html)
-     6. What's on: event filters                      (whats-on.html)
-     7. Form checking with clear error messages       (book.html, contact-us.html)
-     8. Booking: remember the event, move focus,
-        send, and show a reference number             (book.html)
-     9. Contact form: send and confirm                (contact-us.html)
-    10. Start everything
-
-   KEY TO THE COMMENTS
-     🎓 HCI   = the design reason (use it in your report)
-     🔒       = security or privacy reason
-     ✅ CHANGE = safe to edit
-   ========================================================================== */
+/*
+  Community Wellbeing Hub – script.js
+  Loaded with "defer" on every page. Every page already works without
+  JavaScript; this file only adds extra help (progressive enhancement).
+  Each feature checks for its own HTML first, so it is safe on every page.
+*/
 
 (function () {
   'use strict';
 
-  /* ========================================================================
-     1. SMALL HELPERS
-     ======================================================================== */
-
-  /** Find one element, or many, inside the page (or inside `parent`). */
+  // ---------- Helpers ----------
   function $(selector, parent) {
     return (parent || document).querySelector(selector);
   }
@@ -46,9 +16,7 @@
     return Array.prototype.slice.call((parent || document).querySelectorAll(selector));
   }
 
-  /** Make an element with optional class and text.
-      🔒 We always use textContent, never innerHTML, for words that come from
-      the visitor. That stops anyone injecting code into the page (XSS). */
+  // Uses textContent, never innerHTML, so visitor input can't inject code (XSS)
   function make(tag, className, text) {
     var el = document.createElement(tag);
     if (className) { el.className = className; }
@@ -56,18 +24,16 @@
     return el;
   }
 
-  /** Lower case, accents removed and extra spaces trimmed, so "Crèche",
-      "creche" and " CRECHE " all match. */
+  // Lower case without accents, so "Crèche" matches "creche"
   function normalise(text) {
     return (text || '')
       .toLowerCase()
-      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
 
-  /** Wait until the person stops typing before searching (less flicker,
-      fewer screen reader announcements). */
+  // Wait until the person stops typing before searching
   function debounce(fn, wait) {
     var timer;
     return function () {
@@ -77,10 +43,8 @@
     };
   }
 
-  /** Words people use → words on our pages.
-      🎓 HCI: Nielsen #2 – match the user's language, not ours. Amira might
-      type "doctor" while the page says "GP"; Callum might type "anxiety".
-      ✅ CHANGE: add more words here at any time (all lower case). */
+  // Everyday words mapped to the words used on the site,
+  // so "doctor" also finds "GP". Add more any time.
   var SYNONYMS = {
     doctor: ['gp', 'nhs', 'pharmacy', 'medical'],
     gp: ['doctor'],
@@ -112,7 +76,6 @@
     help: ['support', 'advice']
   };
 
-  /** Does `text` contain the search words (or a word that means the same)? */
   function matches(text, query) {
     var hay = normalise(text);
     var words = normalise(query).split(' ').filter(Boolean);
@@ -122,12 +85,10 @@
     });
   }
 
-  /** "1 service" / "3 services" */
   function plural(count, one, many) {
     return count + ' ' + (count === 1 ? one : many);
   }
 
-  /** Read ?q=doctor or ?event=event-walk-12 from the web address. */
   function getParam(name) {
     try {
       return new URLSearchParams(window.location.search).get(name);
@@ -136,23 +97,18 @@
     }
   }
 
-  /** Put keyboard focus on an element that isn't normally focusable
-      (a heading or a message box), so screen readers read it next. */
+  // Move focus to a heading or message so screen readers read it next
   function focusOn(el) {
     if (!el) { return; }
     if (!el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '-1'); }
     el.focus();
   }
 
-  var HUB_PHONE = '020 7946 0000';   // ✅ CHANGE: keep the same as the footer
+  // Keep the same as the number in the footer
+  var HUB_PHONE = '020 7946 0000';
 
-
-  /* ========================================================================
-     2. MENU BUTTON ON PHONES AND TABLETS
-     🎓 HCI: wireframe note 2 – the word "Menu" beside the ☰ icon, because an
-     icon alone was missed in concept A. Without JavaScript, every menu link
-     is simply shown (nothing is ever hidden from anyone).
-     ======================================================================== */
+  // ---------- Menu button (phones and tablets) ----------
+  // Without JavaScript the whole menu is simply shown.
   function initMenu() {
     var button = $('.menu-toggle');
     var nav = $('#main-menu');
@@ -167,7 +123,6 @@
       setOpen(button.getAttribute('aria-expanded') !== 'true');
     });
 
-    // Escape closes the menu and puts focus back on the button (WCAG 2.1.2)
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
@@ -176,28 +131,19 @@
     });
   }
 
-
-  /* ========================================================================
-     3. QUICK EXIT
-     🎓 HCI: for people like Callum, or anyone who is not safe at home.
-     • location.replace() swaps this page for Google, so pressing Back does
-       NOT bring this page back (a normal link would).
-     • The page goes blank straight away, before Google has loaded.
-     • Keyboard shortcut: press Shift 3 times in a row (the same shortcut as
-       GOV.UK's "Exit this page"). Any other key in between resets the count,
-       so typing capital letters in a form never triggers it.
-     It still can't delete the browser history – the accessibility statement
-     says so honestly.
-     ======================================================================== */
+  // ---------- Quick exit ----------
+  // location.replace() means the Back button can't return here.
+  // Shift pressed 3 times also exits (same as GOV.UK); any other key resets
+  // the count, so typing capital letters never triggers it.
   function initQuickExit() {
     var exitLink = $('.btn-exit');
     if (!exitLink) { return; }
     var exitUrl = exitLink.getAttribute('href') || 'https://www.google.co.uk';
 
     function leaveNow() {
-      document.body.hidden = true;           // hide the page immediately
+      document.body.hidden = true;
       document.title = 'Google';
-      window.location.replace(exitUrl);       // no way "Back" to this page
+      window.location.replace(exitUrl);
     }
 
     exitLink.addEventListener('click', function (event) {
@@ -209,7 +155,7 @@
     var resetTimer;
     document.addEventListener('keydown', function (event) {
       if (event.key !== 'Shift') { shiftCount = 0; return; }
-      if (event.repeat) { return; }           // holding Shift down counts once
+      if (event.repeat) { return; }
       shiftCount += 1;
       clearTimeout(resetTimer);
       resetTimer = setTimeout(function () { shiftCount = 0; }, 2000);
@@ -217,18 +163,9 @@
     });
   }
 
-
-  /* ========================================================================
-     4. FIND SUPPORT
-     ======================================================================== */
-
-  /* 4a. Accordion
-     • Opens the category named in the web address. Links like
-       find-support.html#english now land on an OPEN "Learn English" section
-       (before, it was closed and people had to find it again).
-     • Only one category open at a time.
-       🎓 HCI: wireframe note 11 – keeps the page short on a phone
-       (progressive disclosure, less cognitive load). */
+  // ---------- Find support ----------
+  // Opens the section named in the address (e.g. #english) and keeps
+  // one section open at a time.
   function initAccordion() {
     var accordion = $('.accordion');
     if (!accordion) { return; }
@@ -246,7 +183,6 @@
 
     sections.forEach(function (section) {
       section.addEventListener('toggle', function () {
-        // While searching we open several sections on purpose, so skip this.
         if (!section.open || accordion.classList.contains('is-searching')) { return; }
         sections.forEach(function (other) {
           if (other !== section) { other.open = false; }
@@ -255,10 +191,7 @@
     });
   }
 
-  /* 4b. "Search services" box
-     🎓 HCI: wireframe note 10 – Priya knows what she wants, so she can type
-     instead of opening every category (Nielsen #7 – flexibility and
-     efficiency). Results are announced to screen readers (role="status"). */
+  // "Search services" box above the accordion
   function initServiceSearch() {
     var input = $('#service-search');
     var accordion = $('.accordion');
@@ -271,7 +204,7 @@
       var query = input.value;
       var total = 0;
 
-      if (!normalise(query)) {                 // empty box: back to normal
+      if (!normalise(query)) {
         accordion.classList.remove('is-searching');
         sections.forEach(function (section) {
           section.hidden = false;
@@ -303,20 +236,13 @@
     }
 
     input.addEventListener('input', debounce(run, 250));
-    // Pressing Enter inside the box shouldn't reload the page
     input.addEventListener('keydown', function (event) {
       if (event.key === 'Enter') { event.preventDefault(); run(); }
     });
   }
 
-
-  /* ========================================================================
-     5. A TO Z SEARCH (search.html)
-     The homepage search box sends people here with ?q=their+words.
-     This fills in the box and shows only the matching topics.
-     🎓 HCI: fixes a known problem – the search box used to lead to the whole
-     A to Z list. Nielsen #9: a "no results" message says what to do next.
-     ======================================================================== */
+  // ---------- A to Z search ----------
+  // The homepage search box sends people here with ?q=...
   function initAtoZSearch() {
     var input = $('#az-search');
     var status = $('#az-search-status');
@@ -340,7 +266,6 @@
         total += found;
       });
 
-      // Hide letter buttons whose section is now empty
       letters.forEach(function (li) {
         var link = $('a', li);
         var target = link && document.getElementById(link.getAttribute('href').slice(1));
@@ -366,15 +291,9 @@
     });
   }
 
-
-  /* ========================================================================
-     6. WHAT'S ON: EVENT FILTERS
-     🎓 HCI: wireframe note 14 – type chips plus a "Free crèche" filter let
-     Amira find an ESOL class with a crèche in one step (faceted
-     classification, Nielsen #7). The count ("Showing 4 of 12 events") is
-     read out by screen readers (Nielsen #1 – visibility of system status).
-     Each event card has data-type="classes|groups|family|advice" in the HTML.
-     ======================================================================== */
+  // ---------- What's on filters ----------
+  // Cards have data-type in the HTML. An address like
+  // whats-on.html?type=classes&creche=yes sets the filters (used by the sitemap).
   function initEventFilters() {
     var form = $('#event-filters');
     var status = $('#event-filter-status');
@@ -411,34 +330,31 @@
       if (empty) { empty.hidden = shown !== 0; }
     }
 
+    function preset(name, value) {
+      $$('input[name="' + name + '"]', form).forEach(function (input) {
+        if (input.value === value) { input.checked = true; }
+      });
+    }
+    if (getParam('type')) { preset('type', getParam('type')); }
+    if (getParam('week')) { preset('week', getParam('week')); }
+    if (getParam('creche') === 'yes') { form.querySelector('#filter-creche').checked = true; }
+
     form.addEventListener('change', run);
     form.addEventListener('submit', function (event) { event.preventDefault(); run(); });
-    form.addEventListener('reset', function () { setTimeout(run, 0); });  // after the boxes reset
+    form.addEventListener('reset', function () { setTimeout(run, 0); });
     run();
   }
 
-
-  /* ========================================================================
-     7. FORM CHECKING WITH CLEAR ERROR MESSAGES
-     🎓 HCI: wireframe note 20 and the GOV.UK error pattern:
-       • an error summary at the top, with a link to each problem
-       • the same message next to the field, in red with a red bar
-       • plain words that say how to fix it ("Enter your email address"),
-         never "Invalid input" (Nielsen #9, WCAG 3.3.1 and 3.3.3)
-       • aria-invalid and aria-describedby, so screen readers read the error
-     Without JavaScript, the browser's own "required" checks still work.
-     ======================================================================== */
-
-  // ✅ CHANGE: the rules for each field. Each rule returns an error message,
-  //    or '' if the answer is fine.
+  // ---------- Form checking ----------
+  // GOV.UK error pattern: a summary at the top and a message by each field.
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var PHONE_PATTERN = /^\+?[0-9]{9,15}$/;   // UK and international numbers
+  var PHONE_PATTERN = /^\+?[0-9]{9,15}$/;
 
   function valueOf(form, name) {
     var field = form.elements[name];
     if (!field) { return ''; }
     if (typeof RadioNodeList !== 'undefined' && field instanceof RadioNodeList) {
-      return field.value;                      // the ticked radio button's value
+      return field.value;
     }
     if (field.type === 'checkbox') { return field.checked ? field.value : ''; }
     return (field.value || '').trim();
@@ -458,7 +374,7 @@
     return '';
   }
 
-  // Each rule: the field's name, which step it is on (booking only), and a check.
+  // Each rule returns an error message, or '' if the answer is fine
   var BOOKING_RULES = [
     { name: 'event', step: 'step-1', check: function (f) { return valueOf(f, 'event') ? '' : 'Choose the event you want to book'; } },
     { name: 'booking_for', step: 'step-2', check: function (f) { return valueOf(f, 'booking_for') ? '' : 'Choose who you are booking for'; } },
@@ -493,18 +409,15 @@
     { name: 'message', check: function (f) { return valueOf(f, 'message') ? '' : 'Enter your message'; } }
   ];
 
-  /** The first input for a field name (for radio buttons: the first option). */
   function firstInput(form, name) {
     return $('[name="' + name + '"]', form);
   }
 
-  /** The box that holds the field: its fieldset, .form-group or .choice. */
   function holderOf(input) {
     if (input.type === 'radio') { return input.closest('fieldset'); }
     return input.closest('.form-group') || input.closest('.choice') || input.parentNode;
   }
 
-  /** Remove every error message from inside `area`. */
   function clearErrors(area) {
     $$('.error-summary', area).forEach(function (el) { el.remove(); });
     $$('.error-message', area).forEach(function (el) { el.remove(); });
@@ -519,7 +432,6 @@
     });
   }
 
-  /** Show the errors next to each field and in a summary at the top of `area`. */
   function showErrors(form, area, errors) {
     var summary = make('div', 'error-summary');
     summary.setAttribute('role', 'alert');
@@ -533,7 +445,6 @@
       if (!input) { return; }
       var errorId = (input.id || error.name) + '-error';
 
-      // 1. The message next to the field
       var holder = holderOf(input);
       holder.classList.add('form-group-error');
       var message = make('p', 'error-message');
@@ -542,24 +453,21 @@
       message.appendChild(document.createTextNode(error.message));
       var before;
       if (input.type === 'radio') { before = holder.querySelector('.choice, .choice-card') || input; }
-      else if (input.type === 'checkbox') { before = holder; }      // above the tick box
-      else { before = input; }                                      // after label and hint
+      else if (input.type === 'checkbox') { before = holder; }
+      else { before = input; }
       before.parentNode.insertBefore(message, before);
 
-      // 2. Tell screen readers the field has an error
       $$('[name="' + error.name + '"]', form).forEach(function (field) {
         field.setAttribute('aria-invalid', 'true');
         var describedBy = (field.getAttribute('aria-describedby') || '') + ' ' + errorId;
         field.setAttribute('aria-describedby', describedBy.trim());
       });
 
-      // 3. A link in the summary that jumps to the field
       var item = make('li');
       var link = make('a', '', error.message);
       link.href = '#' + (input.id || '');
+      // Don't change the address: on the booking page that would switch steps
       link.addEventListener('click', function (event) {
-        // Don't change the web address: on the booking page that would
-        // switch to a different step.
         event.preventDefault();
         var label = form.querySelector('label[for="' + input.id + '"]') || holder;
         label.scrollIntoView({ block: 'center' });
@@ -573,7 +481,6 @@
     focusOn(summary);
   }
 
-  /** Check `rules` and show any errors. Returns true if everything is OK. */
   function validate(form, rules, area) {
     clearErrors(form);
     var errors = [];
@@ -585,9 +492,8 @@
     return errors.length === 0;
   }
 
-  /** Send a form to Formspree in the background.
-      ✅ CHANGE: replace YOUR_FORM_ID in the HTML with your Formspree form ID.
-      Until then the form runs in "prototype mode" and says nothing was sent. */
+  // Sends to Formspree in the background. While the action still says
+  // YOUR_FORM_ID nothing is sent and the confirmation says so.
   function sendForm(form) {
     if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
       return Promise.resolve({ prototype: true });
@@ -602,8 +508,7 @@
     });
   }
 
-  /** While sending: grey out the button and change its words, so nobody
-      presses it twice. 🎓 HCI: visibility of system status (Nielsen #1). */
+  // Disable the button while sending so it can't be pressed twice
   function setSending(button, sending, busyText) {
     if (!button) { return; }
     if (sending) {
@@ -616,7 +521,6 @@
     }
   }
 
-  /** "Sorry, it didn't send" message with a phone number to call. */
   function showSendError(area) {
     var box = make('div', 'error-summary');
     box.setAttribute('role', 'alert');
@@ -627,19 +531,13 @@
     focusOn(box);
   }
 
-
-  /* ========================================================================
-     8. BOOKING (book.html)
-     ======================================================================== */
+  // ---------- Booking ----------
   function initBooking() {
     var form = $('form.wizard');
     if (!form) { return; }
-    form.noValidate = true;    // we show our own, clearer messages instead
+    form.noValidate = true;
 
-    /* 8a. Remember the event chosen on What's on or the homepage.
-       Links look like book.html?event=event-walk-12
-       🎓 HCI: fixes a known problem (people had to choose the event again).
-       Nielsen #6 – recognition rather than recall. */
+    // Pre-select the event from links like book.html?event=event-walk-12
     var chosen = getParam('event');
     var radio = chosen && document.getElementById(chosen);
     if (radio && radio.name === 'event') {
@@ -650,9 +548,7 @@
       fieldset.parentNode.insertBefore(note, fieldset);
     }
 
-    /* 8b. Check each step before moving on.
-       "Continue" is a link (href="#step-2"). If the step has a problem we
-       stop the link and show the errors instead. */
+    // "Continue" is a link, so cancel it if the step has errors
     $$('.wizard-step', form).forEach(function (step) {
       var next = step.querySelector('.step-nav .btn-primary');
       if (!next) { return; }
@@ -662,9 +558,7 @@
       });
     });
 
-    /* 8c. Move keyboard focus to the new step's heading, so screen reader
-       users hear "Who is coming?" straight away.
-       🎓 HCI: wireframe note 17 – step indicator and orientation. */
+    // Move focus to the new step's heading for screen reader users
     window.addEventListener('hashchange', function () {
       var target = document.getElementById(window.location.hash.slice(1));
       if (target && form.contains(target)) {
@@ -672,14 +566,11 @@
       }
     });
 
-    /* 8d. Send the booking and show a confirmation with a reference number.
-       🎓 HCI: wireframe note 22 – a reference and "what happens next" show
-       that the booking worked (Norman's feedback principle; fixes Amira's
-       pain point of not knowing if a form went through). */
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!validate(form, BOOKING_RULES, form)) { return; }
 
+      // Reference number shown on screen and sent with the booking
       var reference = 'WH-' + Math.floor(1000 + Math.random() * 9000);
       var refField = form.elements.reference;
       if (!refField) {
@@ -736,16 +627,13 @@
 
     form.replaceWith(box);
     document.title = 'Booking request sent – ' + document.title;
-    if (window.history.replaceState) {             // leave the #check step
+    if (window.history.replaceState) {
       window.history.replaceState(null, '', window.location.pathname);
     }
     focusOn(panel);
   }
 
-
-  /* ========================================================================
-     9. CONTACT FORM (contact-us.html)
-     ======================================================================== */
+  // ---------- Contact form ----------
   function initContactForm() {
     var form = $('form[action*="formspree"]:not(.wizard)');
     if (!form) { return; }
@@ -779,12 +667,7 @@
     });
   }
 
-
-  /* ========================================================================
-     10. START EVERYTHING
-     Each function checks for its own HTML first, so it's safe to run them
-     all on every page.
-     ======================================================================== */
+  // ---------- Start ----------
   initMenu();
   initQuickExit();
   initAccordion();

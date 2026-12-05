@@ -1,121 +1,80 @@
-/* ==========================================================================
-   COMMUNITY WELLBEING HUB – MAIN STYLESHEET  (css/style.css)
-   One stylesheet for all 19 pages. Every page links to it in <head>:
-       <link rel="stylesheet" href="css/style.css">
+/*
+  Community Wellbeing Hub – main stylesheet
+  Used by all 19 pages. Mobile first: the base styles are for phones, and the
+  tablet (640px) and desktop (960px) layouts are near the end.
+  Every colour, size and gap comes from the design tokens in :root, which
+  match the Figma design system page (color/primary -> --color-primary).
+*/
 
-   WHERE THE VALUES COME FROM
-   Every colour, font size, gap and corner below comes from the Figma page
-   "Community Wellbeing Hub – design tokens". Each Figma token becomes a CSS
-   variable with the same name:  color/primary  →  --color-primary
-
-   HOW THIS FILE IS ORGANISED
-     1. Design tokens (CSS variables)
-     2. Fonts (Roboto, stored in /fonts – no Google tracking)
-     3. Base: page, text, links, images, keyboard focus
-     4. Layout: container, grids, section spacing
-     5. Site-wide parts: top bar, header, menu, breadcrumbs, footer
-     6. Components: buttons, callouts, panels, cards, tiles, tags, accordion,
-        option cards, numbered steps, forms, booking wizard, status messages
-     7. Page-specific styles (homepage, What's on, News, Contact, A to Z ...)
-     8. Responsive: tablet (640px+) and desktop (960px+)
-     9. Accessibility preferences and printing
-
-   MOBILE FIRST
-   The styles at the top are for phones (Amira's 6.6" Android, 320–639px).
-   Section 8 adds the tablet and desktop layouts on top.
-
-   ========================================================================== */
-
-
-/* ==========================================================================
-   1. DESIGN TOKENS
-   ========================================================================== */
+/* ---------- Design tokens ---------- */
 :root {
-  /* ---- Colour: action and brand ----
-     🎓 HCI: calm blue = trust (NHS / GOV.UK feel) without copying their branding.
-     Every pair below passes WCAG 2.2 AA (4.5:1 for text, 3:1 for UI). */
-  --color-primary: #1D5F84;        /* buttons, links, header bar      6.87:1 */
-  --color-primary-dark: #123E5C;   /* hover, pressed, footer         11.23:1 */
-  --color-accent: #0E7C6B;         /* category icons, "Free" badges   5.10:1 */
-  --color-urgent: #C0281C;         /* urgent help and errors ONLY     5.90:1 */
-  --color-urgent-dark: #8F1D14;    /* urgent button hover             8.92:1 */
-  --color-focus: #FFD43B;          /* keyboard focus – always with a dark line */
-  --color-link-visited: #583A8C;   /* links you have already opened   8.65:1 */
+  /* Colour: brand and actions */
+  --color-primary: #1D5F84;  /* buttons, links, header (6.87:1) */
+  --color-primary-dark: #123E5C;  /* hover, footer (11.23:1) */
+  --color-accent: #0E7C6B;  /* category icons, labels (5.10:1) */
+  --color-urgent: #C0281C;  /* urgent help and errors only (5.90:1) */
+  --color-urgent-dark: #8F1D14;  /* urgent hover */
+  --color-focus: #FFD43B;  /* keyboard focus, always with a dark line */
+  --color-link-visited: #583A8C;  /* visited links (8.65:1) */
 
-  /* ---- Colour: text, lines and surfaces ---- */
-  --color-text: #1F2A33;           /* body text and headings         14.61:1 */
-  --color-text-secondary: #4A5966; /* hints, dates, meta              7.21:1 */
-  --color-border: #6B7A86;         /* input borders, cards (UI 3:1)   4.42:1 */
-  --color-border-light: #D5DDE3;   /* dividers only – decorative, never inputs */
-  --color-background: #F4F7F9;     /* page background */
-  --color-surface: #FFFFFF;        /* cards, forms, panels */
+  /* Colour: text, lines and surfaces */
+  --color-text: #1F2A33;  /* body text (14.61:1) */
+  --color-text-secondary: #4A5966;  /* hints, dates (7.21:1) */
+  --color-border: #6B7A86;  /* inputs and cards (3:1 for UI) */
+  --color-border-light: #D5DDE3;  /* decorative dividers only */
+  --color-background: #F4F7F9;
+  --color-surface: #FFFFFF;
 
-  /* ---- Colour: status ---- */
-  --color-success: #1A7A3E;        /* booking confirmed               5.39:1 */
-  --color-warning-text: #7A4A00;   /* "Only 2 places left"            7.48:1 */
-  --color-success-bg: #E6F4EC;     /* confirmation panel */
-  --color-warning-bg: #FFF4D6;     /* warning panel (brown text) */
-  --color-error-bg: #FBEAE8;       /* error summary (red text) */
-  --color-info-bg: #E8F1F8;        /* information panels */
+  /* Colour: status */
+  --color-success: #1A7A3E;
+  --color-warning-text: #7A4A00;  /* "places left" (7.48:1) */
+  --color-success-bg: #E6F4EC;
+  --color-warning-bg: #FFF4D6;
+  --color-error-bg: #FBEAE8;
+  --color-info-bg: #E8F1F8;
 
-  /* ---- Typography: Roboto 400 and 700 ----
-     🎓 HCI: 18px body text stays readable when Google Translate swaps in
-     longer words on Amira's phone. Sizes are in rem, so text grows when
-     someone (like Margaret) sets a bigger text size on their device.
-     Phone sizes here; desktop sizes are in section 8. */
+  /* Typography (phone sizes; desktop sizes are in the 960px query) */
   --font-family: "Roboto", Arial, Helvetica, sans-serif;
   --font-regular: 400;
   --font-bold: 700;
 
-  --font-size-h1: 2rem;        --line-height-h1: 2.5rem;     /* 32/40 */
-  --font-size-h2: 1.625rem;    --line-height-h2: 2.125rem;   /* 26/34 */
-  --font-size-h3: 1.25rem;     --line-height-h3: 1.75rem;    /* 20/28 */
-  --font-size-lead: 1.25rem;   --line-height-lead: 1.875rem; /* 20/30 */
-  --font-size-body: 1.125rem;  --line-height-body: 1.75rem;  /* 18/28 */
-  --font-size-label: 1.125rem; --line-height-label: 1.5rem;  /* 18/24, bold */
-  --font-size-small: 1rem;     --line-height-small: 1.5rem;  /* 16/24 – the smallest size allowed */
-  --measure: 70ch;             /* 🎓 HCI: max 70 characters a line (easier reading) */
+  --font-size-h1: 2rem;        --line-height-h1: 2.5rem;  /* 32/40px */
+  --font-size-h2: 1.625rem;    --line-height-h2: 2.125rem;  /* 26/34px */
+  --font-size-h3: 1.25rem;     --line-height-h3: 1.75rem;  /* 20/28px */
+  --font-size-lead: 1.25rem;   --line-height-lead: 1.875rem;  /* 20/30px */
+  --font-size-body: 1.125rem;  --line-height-body: 1.75rem;  /* 18/28px */
+  --font-size-label: 1.125rem; --line-height-label: 1.5rem;  /* 18/24px, bold */
+  --font-size-small: 1rem;     --line-height-small: 1.5rem;  /* 16/24px, the smallest size used */
+  --measure: 70ch;  /* max line length for reading */
 
-  /* ---- Spacing: 8-point scale ---- */
-  --space-1: 0.25rem;  /*  4px  icon to text */
-  --space-2: 0.5rem;   /*  8px  label to input */
-  --space-3: 0.75rem;  /* 12px  inside badges */
-  --space-4: 1rem;     /* 16px  inside cards, mobile margin */
-  --space-5: 1.5rem;   /* 24px  between components */
-  --space-6: 2rem;     /* 32px  desktop margin */
-  --space-7: 3rem;     /* 48px  between sections (mobile) */
-  --space-8: 4rem;     /* 64px  between sections (desktop) */
+  /* Spacing: 8-point scale */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;  /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;  /* 16px */
+  --space-5: 1.5rem;  /* 24px */
+  --space-6: 2rem;  /* 32px */
+  --space-7: 3rem;  /* 48px */
+  --space-8: 4rem;  /* 64px */
 
-  /* ---- Radius ---- */
-  --radius-sm: 4px;    /* buttons, inputs */
-  --radius-md: 8px;    /* cards */
-  --radius-lg: 16px;   /* panels */
+  /* Corners */
+  --radius-sm: 4px;  /* buttons, inputs */
+  --radius-md: 8px;  /* cards */
+  --radius-lg: 16px;  /* panels */
 
-  /* ---- Layout grid ----
-     Mobile 320–639px: 4 columns, 16px margin and gutter
-     Tablet 640–959px: 8 columns, 24px margin and gutter
-     Desktop 960px+:   12 columns, max 1120px, 32px margin, 24px gutter
-     (The breakpoints are written as numbers in section 8, because CSS
-      variables can't be used inside @media.) */
+  /* Layout: max width 1120px; margins 16 / 24 / 32px */
   --container-max: 1120px;
   --page-margin: var(--space-4);
   --gutter: var(--space-4);
   --section-gap: var(--space-7);
 
-  /* ---- Sizes ---- */
-  --touch-target: 48px;  /* 🎓 HCI: big targets – Fitts's law, WCAG 2.5.8 */
+  /* Sizes */
+  --touch-target: 48px;  /* minimum tap size */
   --focus-width: 3px;
 }
 
-
-/* ==========================================================================
-   2. FONTS
-   🎓 HCI / ethics: Roboto is stored in the /fonts folder instead of loading it
-   from Google Fonts, so visitors' IP addresses are not sent to Google. That
-   keeps the privacy notice true ("This website does not ... track you").
-   font-display: swap shows text straight away in Arial while Roboto loads
-   (important on Amira's slow mobile data).
-   ========================================================================== */
+/* ---------- Fonts ----------
+   Roboto is stored on the site, so visitors aren't tracked by Google Fonts. */
 @font-face {
   font-family: "Roboto";
   font-style: normal;
@@ -131,10 +90,7 @@
   src: url("../fonts/roboto-700.woff2") format("woff2");
 }
 
-
-/* ==========================================================================
-   3. BASE
-   ========================================================================== */
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -156,7 +112,6 @@ body {
   background-color: var(--color-background);
 }
 
-/* ---- Headings ---- */
 h1, h2, h3, h4 {
   margin: 0 0 var(--space-4);
   font-weight: var(--font-bold);
@@ -187,17 +142,12 @@ kbd {
   border-radius: var(--radius-sm);
 }
 
-/* ---- Images ---- */
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-/* ---- Links ----
-   🎓 HCI: underlined links are recognised at a glance (Nielsen #6 –
-   recognition rather than recall). Visited links turn purple so people can
-   see where they have already been. */
 a {
   color: var(--color-primary);
   text-decoration: underline;
@@ -208,14 +158,13 @@ a:hover {
   color: var(--color-primary-dark);
   text-decoration-thickness: 3px;
 }
+
+/* Visited links in the page content turn purple */
 main a:not(.btn):not(.tile):visited {
   color: var(--color-link-visited);
 }
 
-/* ---- Keyboard focus ----
-   ⛔ DON'T remove. Yellow + a dark line, the pattern GOV.UK and NHS use.
-   Visible on every background, including the blue header (WCAG 2.4.7, 2.4.11).
-   The transparent outline still shows in Windows High Contrast mode. */
+/* Keyboard focus: yellow with a dark line, visible on every background */
 :focus-visible {
   outline: var(--focus-width) solid transparent;
 }
@@ -250,8 +199,7 @@ input[type="checkbox"]:focus-visible {
   box-shadow: 0 0 0 6px var(--color-focus);
 }
 
-/* ---- Text that only screen readers hear ----
-   ⛔ DON'T change: used for "Book a place for the walking group on ..." */
+/* Hidden on screen but still read by screen readers */
 .visually-hidden {
   position: absolute !important;
   width: 1px !important;
@@ -264,7 +212,6 @@ input[type="checkbox"]:focus-visible {
   border: 0 !important;
 }
 
-/* ---- "Skip to main content" (appears when you press Tab) ---- */
 .skip-link {
   position: absolute;
   top: 0;
@@ -278,12 +225,7 @@ input[type="checkbox"]:focus-visible {
   left: var(--space-4);
 }
 
-
-/* ==========================================================================
-   4. LAYOUT
-   ========================================================================== */
-
-/* Centres the content. Used on every page. */
+/* ---------- Layout ---------- */
 .container {
   width: 100%;
   max-width: calc(var(--container-max) + (2 * var(--page-margin)));
@@ -291,9 +233,6 @@ input[type="checkbox"]:focus-visible {
   padding-inline: var(--page-margin);
 }
 
-/* Space between the big sections of a page.
-   🎓 HCI: Gestalt proximity – more space between sections than inside them,
-   so people see which things belong together. */
 main > section,
 main > .container > section {
   margin-block: 0 var(--section-gap);
@@ -312,10 +251,8 @@ main {
   padding-bottom: var(--section-gap);
 }
 
-/* Readable line length for long text */
 .prose { max-width: var(--measure); }
 
-/* Grids of cards. Phones: one column (section 8 adds more columns). */
 .grid-2,
 .grid-3 {
   display: grid;
@@ -330,13 +267,11 @@ main {
   margin: 0;
 }
 
-/* Homepage "What do you need today?" tiles: 2 columns even on phones,
-   as in the Final-Home-Mobile wireframe. */
+/* Homepage task tiles stay 2 across on phones */
 .grid-3:has(.tile) {
   grid-template-columns: repeat(2, 1fr);
 }
 
-/* Main content + side panel (Contact us). Stacks on phones. */
 .two-col {
   display: grid;
   grid-template-columns: 1fr;
@@ -344,14 +279,7 @@ main {
   align-items: start;
 }
 
-
-/* ==========================================================================
-   5. SITE-WIDE PARTS
-   🎓 HCI: same place on every page (wireframe note 1 – landmarks;
-   Nielsen #4 – consistency and standards).
-   ========================================================================== */
-
-/* ---- Top bar: Get urgent help + Quick exit ---- */
+/* ---------- Top bar, header, menu, breadcrumbs, footer ---------- */
 .top-bar {
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border-light);
@@ -362,11 +290,10 @@ main {
   padding-block: var(--space-3);
 }
 .top-bar .btn {
-  flex: 1;               /* phones: two equal, easy-to-hit buttons */
+  flex: 1;
   padding-inline: var(--space-3);
 }
 
-/* ---- Header: logo + main menu ---- */
 .site-header {
   color: var(--color-surface);
   background-color: var(--color-primary);
@@ -399,9 +326,6 @@ main {
   height: 40px;
 }
 
-/* Main menu – phones: a 2-column grid of big buttons. Every link is always
-   visible, with no hidden menu (JavaScript can add a "Menu" button later).
-   🎓 HCI: wireframe note 2 – fixes concept A's hidden menu problem. */
 .main-nav {
   width: 100%;
 }
@@ -416,8 +340,10 @@ main {
 .main-nav li {
   margin: 0;
 }
+
+/* An odd last menu item takes the whole row */
 .main-nav li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;   /* an odd last link fills the whole row */
+  grid-column: 1 / -1;
 }
 .main-nav a {
   display: flex;
@@ -436,15 +362,12 @@ main {
   text-decoration: underline;
   text-decoration-thickness: 3px;
 }
-/* The page you're on. 🎓 HCI: Nielsen #1 – visibility of system status ("where am I?") */
+
 .main-nav a[aria-current="page"] {
   font-weight: var(--font-bold);
   box-shadow: inset 0 -4px 0 var(--color-surface);
 }
 
-/* ---- Breadcrumbs: Home › Find support › See a doctor ----
-   🎓 HCI: wireframe note 9 – shows where you are and gives a one-tap way back
-   (Lynch: paths; Nielsen #3 – user control and freedom). */
 .breadcrumbs {
   padding-top: var(--space-4);
   font-size: var(--font-size-small);
@@ -468,7 +391,6 @@ main {
   color: var(--color-text-secondary);
 }
 
-/* ---- Page title area (h1 + intro) ---- */
 .page-header {
   padding-block: var(--space-5) var(--space-4);
 }
@@ -483,8 +405,6 @@ main {
 }
 .page-header .lead { margin-bottom: 0; }
 
-/* Topic pages: big category icon beside the title.
-   🎓 HCI: the same icon as the homepage tile, so people recognise the topic. */
 .page-header-icon {
   display: flex;
   align-items: flex-start;
@@ -500,7 +420,6 @@ main {
   height: 32px;
 }
 
-/* ---- Footer ---- */
 .site-footer {
   padding-block: var(--space-6);
   color: var(--color-surface);
@@ -534,14 +453,8 @@ main {
   text-align: center;
 }
 
-
-/* ==========================================================================
-   6. COMPONENTS
-   ========================================================================== */
-
 /* ---------- Buttons ----------
-   🎓 HCI: at least 48px tall (Fitts's law, WCAG 2.5.8). Look like buttons,
-   with a clear signifier (Norman). Red is ONLY for urgent help. */
+   At least 48px tall for easy tapping. Red is only used for urgent help. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -561,7 +474,6 @@ main {
 }
 .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* Main action: "Book a place", "Continue", "Send message" */
 .btn-primary,
 .btn-primary:link,
 .btn-primary:visited {
@@ -574,9 +486,6 @@ main {
   background-color: var(--color-primary-dark);
 }
 
-/* Less important action: "Join the waiting list"
-   🎓 HCI: wireframe note 16 – a full event still offers a next step
-   (Nielsen #5 error prevention, #9 help users recover). */
 .btn-secondary,
 .btn-secondary:link,
 .btn-secondary:visited {
@@ -590,7 +499,6 @@ main {
   background-color: var(--color-info-bg);
 }
 
-/* Urgent help – red, used for nothing else */
 .btn-urgent,
 .btn-urgent:link,
 .btn-urgent:visited {
@@ -602,7 +510,6 @@ main {
   background-color: var(--color-urgent-dark);
 }
 
-/* Quick exit – dark, next to urgent help on every page */
 .btn-exit,
 .btn-exit:link,
 .btn-exit:visited {
@@ -614,11 +521,11 @@ main {
   background-color: var(--color-primary-dark);
 }
 
-.btn-auto   { width: auto; }                 /* stops a button filling the width */
+.btn-auto   { width: auto; }
 .btn-submit { width: auto; padding-inline: var(--space-6); }
 .btn-call   { font-size: var(--font-size-h3); line-height: var(--line-height-h3); }
 
-/* ---------- Callouts (important information boxes) ---------- */
+/* ---------- Callouts and panels ---------- */
 .callout {
   margin: 0 0 var(--space-5);
   padding: var(--space-4) var(--space-5);
@@ -635,15 +542,12 @@ main {
 .callout ul { margin-bottom: var(--space-2); }
 .callout > :last-child { margin-bottom: 0; }
 
-/* Urgent: red border, light red background.
-   🎓 HCI: pre-attentive processing – red and first position are seen first. */
 .callout-urgent {
   background-color: var(--color-error-bg);
   border-left-color: var(--color-urgent);
 }
 .callout-urgent h2 { color: var(--color-urgent-dark); }
 
-/* Big, tappable phone numbers */
 .phone-list {
   display: grid;
   gap: var(--space-3);
@@ -657,7 +561,6 @@ main {
   font-weight: var(--font-bold);
 }
 
-/* ---------- Panels (forms, contact details, sitemap groups) ---------- */
 .panel {
   padding: var(--space-5) var(--space-4);
   background-color: var(--color-surface);
@@ -672,8 +575,7 @@ main {
 .panel > h2:first-child { margin-top: 0; }
 .panel p { margin-bottom: var(--space-3); }
 
-/* ---------- Tags ---------- */
-/* "News" / "Story" label above a headline */
+/* ---------- Tags and small text ---------- */
 .tag {
   display: inline-block;
   margin-bottom: var(--space-1);
@@ -682,7 +584,7 @@ main {
   font-weight: var(--font-bold);
   color: var(--color-accent);
 }
-/* Small labels on event cards: "Drop-in", "Free crèche" */
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -702,16 +604,13 @@ main {
   border-radius: 999px;
 }
 
-/* Dates and other small grey details */
 .date {
   font-size: var(--font-size-small);
   line-height: var(--line-height-small);
   color: var(--color-text-secondary);
 }
 
-/* ---------- Icon circle (tiles, accordion, topic pages) ----------
-   🎓 HCI: dual coding – an icon AND a word, for people with low literacy or
-   limited English. Icons are teal (--color-accent) = "category". */
+/* ---------- Tiles and cards ---------- */
 .tile-icon {
   display: flex;
   flex-shrink: 0;
@@ -727,9 +626,6 @@ main {
   height: 28px;
 }
 
-/* ---------- Task tiles: "What do you need today?" ----------
-   🎓 HCI: wireframe note 4 – task cards with icons, kept from concept A.
-   Phones: icon above the words (fits 2 across). */
 .tile {
   display: flex;
   flex-direction: column;
@@ -753,7 +649,6 @@ main {
   background-color: var(--color-info-bg);
 }
 
-/* ---------- Cards (events and news) ---------- */
 .card {
   display: flex;
   flex-direction: column;
@@ -763,7 +658,7 @@ main {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 }
-/* Every card photo is the same 16:9 shape, whatever the photo's size. */
+
 .card-image {
   aspect-ratio: 16 / 9;
   min-height: 0;
@@ -783,16 +678,12 @@ main {
 }
 .card h3 { margin-bottom: var(--space-2); }
 .card p { margin-bottom: var(--space-4); }
-.card .btn { margin-top: auto; }        /* buttons line up at the bottom */
+.card .btn { margin-top: auto; }
 
-/* Phones: event cards show no photo, as in the mobile wireframes.
-   🎓 HCI: saves Amira's limited mobile data – lazy-loaded photos that are
-   hidden are never downloaded – and keeps the date and "Book a place" near
-   the top. News cards keep their photos. Photos come back from 640px. */
+/* Event photos are hidden on phones to save mobile data (news photos stay) */
 .card:not(:has(.tag)) .card-image { display: none; }
 
-/* "3 places left" – brown, not red: it's information, not an error.
-   🎓 HCI: wireframe note 6 – system status (Nielsen #1). */
+/* "Places left" is information, not an error, so it is brown, not red */
 .places-left {
   font-weight: var(--font-bold);
   color: var(--color-warning-text);
@@ -801,7 +692,7 @@ main {
   font-weight: var(--font-bold);
   color: var(--color-text-secondary);
 }
-/* Shown instead of a button on drop-in events */
+
 .card .drop-in {
   margin: auto 0 0;
   padding: var(--space-3) var(--space-4);
@@ -811,7 +702,6 @@ main {
   border-radius: var(--radius-sm);
 }
 
-/* Event details: Date / Time / Where / Who for */
 .event-meta {
   margin: 0 0 var(--space-4);
   font-size: var(--font-size-small);
@@ -826,7 +716,6 @@ main {
 .event-meta dt { font-weight: var(--font-bold); }
 .event-meta dd { margin: 0; }
 
-/* "Read more" that opens inside a story card */
 .read-more { margin-top: auto; }
 .read-more summary {
   display: flex;
@@ -846,10 +735,7 @@ main {
   font-weight: var(--font-bold);
 }
 
-/* ---------- Accordion: Find support ----------
-   🎓 HCI: wireframe note 11 – progressive disclosure. People see 6 short
-   category rows first and open only the one they need (less cognitive load,
-   Sweller). The whole row is tappable and has an icon (fixes concept B). */
+/* ---------- Find support accordion ---------- */
 .accordion {
   display: grid;
   gap: var(--space-3);
@@ -870,7 +756,8 @@ main {
   border-radius: var(--radius-md);
 }
 .accordion summary::-webkit-details-marker { display: none; }
-/* Chevron: points down when closed, up when open (▼ / ▲ in the wireframe) */
+
+/* Chevron: points down when closed, up when open */
 .accordion summary::after {
   content: "";
   flex-shrink: 0;
@@ -910,9 +797,6 @@ main {
 }
 .accordion-content > p { margin: 0; }
 
-/* One service inside the accordion.
-   🎓 HCI: wireframe note 12 – each service explains itself in one line,
-   matching real-world words (Nielsen #2). */
 .service {
   padding: var(--space-4);
   background-color: var(--color-background);
@@ -934,7 +818,7 @@ main {
 }
 .service-meta li { margin: 0; }
 
-/* ---------- Option cards (topic pages, urgent help) ---------- */
+/* ---------- Topic pages ---------- */
 .option-card {
   height: 100%;
   padding: var(--space-5) var(--space-4);
@@ -952,11 +836,9 @@ main {
 .option-card p { margin-bottom: var(--space-3); }
 .option-card .btn + .hint { margin-top: var(--space-3); }
 .option-card > :last-child { margin-bottom: 0; }
-/* Red top = emergency. 🎓 HCI: consistent colour code (red = urgent, everywhere) */
+
 .option-card-urgent { border-top-color: var(--color-urgent); }
 
-/* ---------- "On this page" contents list ----------
-   🎓 HCI: jump straight to what you need (Nielsen #7 – flexibility and efficiency). */
 .contents {
   margin: 0 0 var(--space-6);
   padding: var(--space-4) var(--space-5);
@@ -973,9 +855,7 @@ main {
 .contents ul { margin: 0; }
 .contents li { margin-bottom: var(--space-1); }
 
-/* ---------- Numbered steps (New to the UK, GP registration, food bank) ----------
-   🎓 HCI: a numbered sequence matches the mental model "what do I do first?"
-   (Nielsen #6 – recognition rather than recall). */
+/* Numbered steps with a line joining the numbers */
 .steps {
   margin: 0 0 var(--space-5);
   padding: 0;
@@ -1003,7 +883,7 @@ main {
   background-color: var(--color-primary);
   border-radius: 50%;
 }
-.steps > li::after {           /* the line joining the numbers */
+.steps > li::after {
   content: "";
   position: absolute;
   top: 2.5rem;
@@ -1021,7 +901,6 @@ main {
 }
 .steps p { margin-bottom: var(--space-2); }
 
-/* ---------- Quotes ---------- */
 blockquote {
   margin: 0 0 var(--space-4);
   padding: var(--space-3) var(--space-5);
@@ -1033,10 +912,7 @@ blockquote {
 }
 blockquote p { margin: 0; }
 
-/* ---------- Forms ----------
-   🎓 HCI: labels always visible above the field (not placeholder-only),
-   hint text under the label, "(optional)" instead of red stars.
-   GOV.UK Design System patterns. */
+/* ---------- Forms ---------- */
 .form-group {
   margin-bottom: var(--space-5);
 }
@@ -1084,7 +960,6 @@ fieldset {
   border: 0;
 }
 
-/* Radio buttons and tick boxes: big and easy to tap */
 .choice {
   display: flex;
   align-items: center;
@@ -1104,11 +979,7 @@ fieldset {
   cursor: pointer;
 }
 
-/* ---------- Status messages ----------
-   Ready for the JavaScript stage (form checking and booking confirmation).
-   🎓 HCI: wireframe note 20 – errors at the top AND next to the field, in
-   plain words (Nielsen #9, WCAG 3.3.1). Note 22 – a clear confirmation
-   (Norman's feedback principle). */
+/* Error and confirmation messages (added by script.js) */
 .error-summary {
   margin-bottom: var(--space-5);
   padding: var(--space-4) var(--space-5);
@@ -1158,18 +1029,9 @@ fieldset {
   border-radius: var(--radius-md);
 }
 
-/* ---------- Booking wizard (book.html) – works with NO JavaScript ----------
-   HOW IT WORKS
-   • Each step is <section id="step-1">, <section id="step-2"> ...
-   • "Continue" links to the next step (href="#step-2").
-   • :target shows ONLY the step named in the web address.
-   • The last "Continue" goes to #check, which shows ALL the answers at once,
-     so people can check and change them, then press "Send booking".
-   • The browser Back button goes back one step.
-   🎓 HCI: wireframe notes 17–21 – one thing per page (GOV.UK pattern,
-   Sweller), step indicator (Nielsen #1), back link (#3), check your answers (#5).
-   ⛔ DON'T change the @supports block unless you understand :target and :has().
-   Old browsers without :has() show the whole form on one page (it still works). */
+/* ---------- Booking form ----------
+   Works without JavaScript: :target shows the step in the address
+   (#step-2), and #check shows every step so people can check their answers. */
 .wizard {
   max-width: 44rem;
   padding: var(--space-5) var(--space-4);
@@ -1237,7 +1099,6 @@ fieldset {
   margin-top: var(--space-5);
 }
 
-/* Big tappable cards for choosing the event */
 .choice-card {
   display: flex;
   align-items: flex-start;
@@ -1267,13 +1128,14 @@ fieldset {
 
 .check-banner { display: none; }
 
+/* Browsers without :has() show the whole form on one page instead */
 @supports selector(:has(*)) {
   .wizard-step,
   .wizard-final { display: none; }
-  .wizard:not(:has(:target)) #step-1 { display: block; }   /* no step in the address → step 1 */
-  .wizard-step:target { display: block; }                   /* the step in the address */
+  .wizard:not(:has(:target)) #step-1 { display: block; }
+  .wizard-step:target { display: block; }
   .check-banner:target { display: block; }
-  /* "Check your answers": show every step and the Send button, hide step buttons */
+
   .wizard:has(.check-banner:target) .wizard-step,
   .wizard:has(.check-banner:target) .wizard-final { display: block; }
   .wizard:has(.check-banner:target) .wizard-step .step-nav,
@@ -1285,12 +1147,8 @@ fieldset {
   }
 }
 
-
-/* ==========================================================================
-   7. PAGE-SPECIFIC STYLES
-   ========================================================================== */
-
-/* ---------- Homepage: hero + search ---------- */
+/* ---------- Page-specific ----------
+   Homepage */
 .hero {
   padding-top: var(--space-5);
 }
@@ -1306,12 +1164,9 @@ fieldset {
 }
 .hero-text h1 { margin-bottom: var(--space-3); }
 .hero-text .lead { margin-bottom: var(--space-5); }
-/* Phones: no hero photo, as in the mobile wireframe – the search box and
-   task tiles come first. */
+
 .hero-image { display: none; }
 
-/* Search box. 🎓 HCI: wireframe note 3 – search on mobile, borrowed from
-   concept B, for people who know what they want (Nielsen #7). */
 .search {
   display: flex;
   max-width: 36rem;
@@ -1343,7 +1198,6 @@ fieldset {
 }
 .search button:hover { background-color: var(--color-primary-dark); }
 
-/* Homepage news headlines */
 .news-card {
   height: 100%;
   padding: var(--space-4);
@@ -1354,13 +1208,12 @@ fieldset {
 .news-card h3 { margin-bottom: var(--space-2); }
 .news-card .date { margin: 0; }
 
-/* "See all events at the Hub" */
 .section-link {
   margin: var(--space-5) 0 0;
   font-weight: var(--font-bold);
 }
 
-/* ---------- News and stories: featured story ---------- */
+/* News and stories */
 .feature {
   display: grid;
   overflow: hidden;
@@ -1386,7 +1239,7 @@ fieldset {
   margin-bottom: var(--space-2);
 }
 
-/* ---------- Article pages (news and stories) ---------- */
+/* Article pages */
 .article { max-width: var(--measure); }
 .article .page-header { padding-bottom: 0; }
 .article-image {
@@ -1412,7 +1265,7 @@ fieldset {
   color: var(--color-text-secondary);
 }
 
-/* ---------- Contact us: opening hours ---------- */
+/* Contact us */
 .hours {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1423,7 +1276,7 @@ fieldset {
 .hours dd { margin: 0; }
 .plain-list { margin-bottom: var(--space-3); }
 
-/* ---------- New to the UK: "Words you might hear" ---------- */
+/* New to the UK */
 .glossary {
   display: grid;
   grid-template-columns: 1fr;
@@ -1444,7 +1297,7 @@ fieldset {
 }
 .glossary dd { margin: var(--space-1) 0 0; }
 
-/* ---------- A to Z (search.html) ---------- */
+/* A to Z */
 .az-letters {
   display: flex;
   flex-wrap: wrap;
@@ -1491,14 +1344,11 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
   color: var(--color-text-secondary);
 }
 
-/* ---------- Sitemap ---------- */
+/* Sitemap */
 .sitemap-group ul { margin: 0; }
 .sitemap-group li { margin-bottom: var(--space-2); }
 
-
-/* ---------- Prototype banner (every page) ----------
-   🎓 HCI / ethics: honest about what this site is (Nielsen #1, Week 5
-   "transparency"), so nobody mistakes it for a real service. */
+/* Prototype banner */
 .phase-banner {
   font-size: var(--font-size-small);
   line-height: var(--line-height-small);
@@ -1518,20 +1368,14 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
   border-radius: var(--radius-sm);
 }
 
-
-/* ==========================================================================
-   JAVASCRIPT PARTS (used by js/script.js)
-   Each page adds class="js" to <html> before anything is drawn, so these
-   parts only appear when JavaScript works – nobody sees a button that does
-   nothing, and the page doesn't jump when the script starts.
-   ========================================================================== */
+/* ---------- JavaScript features ----------
+   <html> gets a "js" class from a small inline script, so these parts
+   only appear when JavaScript is working. */
 [hidden] { display: none !important; }
 .js-only { display: none; }
 .js .js-only { display: block; }
 
-/* ---------- Menu button (phones and tablets) ----------
-   🎓 HCI: wireframe note 2 – the word "Menu" beside the icon (concept A's
-   icon-only menu was missed in testing). */
+/* Menu button (phones and tablets) */
 .menu-toggle { display: none; }
 .js .menu-toggle {
   display: inline-flex;
@@ -1550,7 +1394,7 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
   cursor: pointer;
 }
 .js .menu-toggle[aria-expanded="true"] { background-color: var(--color-primary-dark); }
-/* The ☰ icon: one line plus two shadows */
+
 .menu-icon {
   display: inline-block;
   width: 18px;
@@ -1560,7 +1404,7 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
 }
 .js .main-nav:not(.is-open) { display: none; }
 
-/* ---------- Search boxes (Find support, A to Z) ---------- */
+/* Search boxes */
 .filter-search {
   max-width: 36rem;
   margin: 0 0 var(--space-5);
@@ -1578,7 +1422,7 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
 }
 .filter-status:empty { display: none; }
 
-/* ---------- What's on: filter panel ---------- */
+/* What's on filters */
 .filters {
   margin: 0 0 var(--space-6);
   padding: var(--space-5) var(--space-4);
@@ -1597,8 +1441,9 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-/* The real radio button is hidden visually but still works with a keyboard
-   and screen reader; the label is styled as a "chip". */
+
+/* The real radio button stays usable by keyboard and screen reader;
+   only its label is styled as a chip */
 .chip-input {
   position: absolute;
   width: 1px;
@@ -1619,7 +1464,8 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
   cursor: pointer;
 }
 .chip:hover { background-color: var(--color-info-bg); }
-/* Selected chip: blue AND a tick – never colour alone (WCAG 1.4.1) */
+
+/* A selected chip also shows a tick, so it isn't shown by colour alone */
 .chip-input:checked + .chip {
   color: var(--color-surface);
   background-color: var(--color-primary);
@@ -1644,7 +1490,7 @@ main > .container > .az-group { margin-bottom: var(--space-5); }
 }
 .filters-footer .filter-status { margin: 0; }
 
-/* ---------- Booking and contact: messages ---------- */
+/* Booking and contact messages */
 .chosen-note {
   padding: var(--space-3) var(--space-4);
   font-weight: var(--font-bold);
@@ -1672,10 +1518,7 @@ button:disabled {
   letter-spacing: 0.05em;
 }
 
-
-/* ---------- Keyboard focus on components ----------
-   ⛔ DON'T move: it must come after the component colours above, so the
-   yellow focus style always wins (WCAG 2.4.7 focus visible). */
+/* Focus on components. Keep this after the colours above so it wins. */
 .btn.btn:focus-visible,
 .js .menu-toggle:focus-visible,
 .search button:focus-visible,
@@ -1688,13 +1531,7 @@ button:disabled {
   text-decoration: none;
 }
 
-
-/* ==========================================================================
-   8. RESPONSIVE
-   ⛔ DON'T move this section – it must stay after everything above.
-   ========================================================================== */
-
-/* ---------- Tablet: 640px and wider (8 columns, 24px margin and gutter) ---------- */
+/* ---------- Tablet (640px and wider) ---------- */
 @media (min-width: 640px) {
   :root {
     --page-margin: var(--space-5);
@@ -1704,7 +1541,6 @@ button:disabled {
   .top-bar .btn { flex: 0 0 auto; padding-inline: var(--space-5); }
   .card:not(:has(.tag)) .card-image { display: block; }
 
-  /* Menu: one row that wraps, under the logo */
   .main-nav ul {
     display: flex;
     flex-wrap: wrap;
@@ -1719,7 +1555,6 @@ button:disabled {
   .glossary,
   .az-group ul { grid-template-columns: repeat(2, 1fr); }
 
-  /* Tiles: icon beside the words */
   .tile {
     flex-direction: row;
     align-items: center;
@@ -1742,7 +1577,6 @@ button:disabled {
   .option-card { padding: var(--space-5); }
   .card-body { padding: var(--space-5); }
 
-  /* Hero photo appears from tablet size */
   .hero .container { grid-template-columns: 3fr 2fr; }
   .hero-image {
     display: block;
@@ -1761,23 +1595,21 @@ button:disabled {
   .feature-body { padding: var(--space-6); }
 }
 
-/* ---------- Desktop: 960px and wider (12 columns, max 1120px, 32px margin, 24px gutter) ----------
-   🎓 HCI: wireframe note 8 – same content as mobile, wider layout. */
+/* ---------- Desktop (960px and wider) ---------- */
 @media (min-width: 960px) {
   :root {
-    --font-size-h1: 2.5rem;     --line-height-h1: 3rem;       /* 40/48 */
-    --font-size-h2: 1.875rem;   --line-height-h2: 2.375rem;   /* 30/38 */
-    --font-size-h3: 1.375rem;   --line-height-h3: 1.875rem;   /* 22/30 */
-    --font-size-lead: 1.375rem; --line-height-lead: 2rem;     /* 22/32 */
+    --font-size-h1: 2.5rem;     --line-height-h1: 3rem;  /* 40/48px */
+    --font-size-h2: 1.875rem;   --line-height-h2: 2.375rem;  /* 30/38px */
+    --font-size-h3: 1.375rem;   --line-height-h3: 1.875rem;  /* 22/30px */
+    --font-size-lead: 1.375rem; --line-height-lead: 2rem;  /* 22/32px */
     --page-margin: var(--space-6);
     --gutter: var(--space-5);
     --section-gap: var(--space-8);
   }
 
-  /* Header: logo on the left, menu on the right, one line */
   .site-header .container { flex-wrap: nowrap; }
   .main-nav { width: auto; }
-  /* Desktop: the whole menu is always shown, so no Menu button */
+
   .js .menu-toggle { display: none; }
   .js .main-nav:not(.is-open) { display: block; }
   .main-nav ul { flex-wrap: nowrap; }
@@ -1789,7 +1621,6 @@ button:disabled {
 
   .hero .container { grid-template-columns: 2fr 1fr; }
 
-  /* Find support: services side by side inside an open category */
   .accordion-content {
     grid-template-columns: repeat(2, 1fr);
     padding: var(--space-5);
@@ -1798,18 +1629,12 @@ button:disabled {
   .accordion summary { padding-inline: var(--space-5); }
 }
 
-
-/* ==========================================================================
-   9. ACCESSIBILITY PREFERENCES AND PRINTING
-   ========================================================================== */
-
-/* Smooth scrolling to "On this page" links – only for people who have not
-   asked their device to reduce motion. 🎓 HCI: WCAG 2.3.3 */
+/* ---------- User settings and printing ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 
-/* Windows High Contrast / forced colours: keep borders and focus visible */
+/* Windows high contrast mode */
 @media (forced-colors: active) {
   .btn,
   .tile,
@@ -1818,8 +1643,7 @@ button:disabled {
   .accordion summary::after { border-color: ButtonText; }
 }
 
-/* Printing (for example Margaret printing GP registration steps):
-   hide menus and buttons, use black text on white paper. */
+/* Printing: hide menus and buttons */
 @media print {
   .top-bar,
   .main-nav,
