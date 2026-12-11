@@ -42,8 +42,8 @@
   --font-size-h2: 1.625rem;    --line-height-h2: 2.125rem;  /* 26/34px */
   --font-size-h3: 1.25rem;     --line-height-h3: 1.75rem;  /* 20/28px */
   --font-size-lead: 1.25rem;   --line-height-lead: 1.875rem;  /* 20/30px */
-  --font-size-body: 1.125rem;  --line-height-body: 1.75rem;  /* 18/28px */
-  --font-size-label: 1.125rem; --line-height-label: 1.5rem;  /* 18/24px, bold */
+  --font-size-body: 1.25rem;  --line-height-body: 1.75rem;  /* 18/28px */
+  --font-size-label: 1.25rem; --line-height-label: 1.5rem;  /* 18/24px, bold */
   --font-size-small: 1rem;     --line-height-small: 1.5rem;  /* 16/24px, the smallest size used */
   --measure: 70ch;  /* max line length for reading */
 
